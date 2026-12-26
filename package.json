@@ -44,7 +44,7 @@
     "eslint-plugin-svelte": "^3.24.1",
     "eslint-plugin-unicorn": "^72.0.0",
     "eslint-plugin-vue": "^10.14.0",
-    "jsdom": "^30.0.1",
+    "jsdom": "^31.3.0",
     "svelte": "^5.63.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",

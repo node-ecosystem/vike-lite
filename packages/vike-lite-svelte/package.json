@@ -61,7 +61,7 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/svelte": "^5.4.2",
     "@types/node": "^26.6.12",
-    "jsdom": "^30.0.1",
+    "jsdom": "^31.3.0",
     "svelte": "^5.63.0",
     "tsdown": "^0.22.14",
     "vike-lite": "workspace:*",
