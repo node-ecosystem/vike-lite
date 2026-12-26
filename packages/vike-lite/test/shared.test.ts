@@ -29,9 +29,9 @@ describe('vike-lite shared utils', () => {
     })
 
     it('escapes backslashes correctly', () => {
-      const escaped = escapeRegex('a\\b')
+      const escaped = escapeRegex(String.raw`a\b`)
       const re = new RegExp(escaped)
-      ok(re.test('a\\b'))
+      ok(re.test(String.raw`a\b`))
     })
   })
 

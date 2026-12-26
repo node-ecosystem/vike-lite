@@ -92,7 +92,7 @@ describe('vike-lite client utils', () => {
   describe('fetchPageContextJson', () => {
     it('parses and returns a JSON response', async () => {
       const originalFetch = globalThis.fetch
-      globalThis.fetch = (async () => new Response(JSON.stringify({ title: 'Hello' }), {
+      globalThis.fetch = (async () => Response.json({ title: 'Hello' }, {
         headers: { 'content-type': 'application/json' }
       })) as typeof fetch
       try {

@@ -48,7 +48,7 @@ export function extractPkgName(id: string): string | null {
   // Using matchAll and grabbing the last match ensures we bypass '.pnpm' virtual stores
   const matches = [...normalized.matchAll(/(?:node_modules|\.yarn(?:\/__virtual__)?)\/(@[^/]+\/[^/]+|[^/]+)/g)]
   if (matches.length > 0) {
-    const pkg = matches[matches.length - 1]![1]!
+    const pkg = matches.at(-1)![1]!
     if (pkg !== '.pnpm') return pkg
   }
 
@@ -123,9 +123,9 @@ export function printDependencyReport(bundleReports: BundleReports, projectDepen
   // 1. Calculate dynamic column widths (minimum width is the header length)
   const wClient = 6 // 'Client'.length
   const wServer = 6 // 'Server'.length
-  let wType = 4     // 'Type'.length
+  const wType = 4   // 'Type'.length
   let wName = 4     // 'Name'.length
-  let wAlert = 41   // 'Alert'.length
+  const wAlert = 41 // 'Alert'.length
 
   // Find the longest string in the dynamic columns
   for (const row of rows) {
@@ -161,8 +161,8 @@ export function printDependencyReport(bundleReports: BundleReports, projectDepen
 
     // Name column only contains ASCII characters, so standard padding is perfectly safe
     const paddedName = pad(row.nameStr, wName)
-    const coloredName = `${row.color}${paddedName}\x1b[0m`
-    const coloredAlert = row.alert ? `${row.color}${row.alert}\x1b[0m` : emptyAlert
+    const coloredName = `${row.color}${paddedName}\u{1B}[0m`
+    const coloredAlert = row.alert ? `${row.color}${row.alert}\u{1B}[0m` : emptyAlert
 
     console.log(`| ${cStr} | ${sStr} | ${tStr} | ${coloredName} | ${coloredAlert} |`)
   }

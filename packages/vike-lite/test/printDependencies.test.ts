@@ -64,6 +64,6 @@ describe('extractPkgName', () => {
   })
 
   it('normalizes Windows-style backslashes before matching', () => {
-    strictEqual(extractPkgName('C:\\root\\node_modules\\react\\index.js'), 'react')
+    strictEqual(extractPkgName(String.raw`C:\root\node_modules\react\index.js`), 'react')
   })
 })

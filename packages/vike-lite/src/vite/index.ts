@@ -604,15 +604,15 @@ export default function vikeLite({
                 },
                 async flush(controller) {
                   // If the document ends before injecting (e.g., early error or very short page)
-                  if (!headInjected) {
-                    headBuffered += decoder.decode()
-                    // Fix FOUC: Inspect the Module Graph populated earlier,
-                    // extract the raw styles via ClientEnv and inject them
-                    let html = await injectFOUCStyles(server, headBuffered)
-                    // Vite injects CSS styles and client scripts
-                    html = await server.transformIndexHtml(req.url!, html)
-                    controller.enqueue(encoder.encode(html))
-                  }
+                  if (headInjected) return
+
+                  headBuffered += decoder.decode()
+                  // Fix FOUC: Inspect the Module Graph populated earlier,
+                  // extract the raw styles via ClientEnv and inject them
+                  let html = await injectFOUCStyles(server, headBuffered)
+                  // Vite injects CSS styles and client scripts
+                  html = await server.transformIndexHtml(req.url!, html)
+                  controller.enqueue(encoder.encode(html))
                 }
               })
 
