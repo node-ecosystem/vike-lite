@@ -6299,6 +6299,7 @@ __metadata:
     eslint-plugin-unicorn: "npm:^72.0.0"
     eslint-plugin-vue: "npm:^10.14.0"
     jsdom: "npm:^30.0.1"
+    svelte: "npm:^5.63.0"
     typescript: "npm:^6.0.3"
     typescript-eslint: "npm:^8.77.0"
     vite: "npm:^8.4.6"
