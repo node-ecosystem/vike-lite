@@ -148,7 +148,7 @@ export function RouterApp(props: RouterProps): JSX.Element {
             ...snapshot(pageContext),
             urlOriginal: urlFull, urlPathname: pathname, routeParams: {},
             is404, is500: !is404, errorMessage: message,
-            ...(data !== undefined ? { data } : {})
+            ...((data !== undefined) && { data })
           } as PageContext))
           setView(errorView)
           // Apply the new view before scroll/focus handling
@@ -197,8 +197,8 @@ export function RouterApp(props: RouterProps): JSX.Element {
             urlOriginal: urlObj.href,
             urlPathname: pathname,
             search: urlObj.search,
-            ...(ctx?.data !== undefined ? { data: ctx.data } : {}),
-            ...(ctx?.title ? { title: ctx.title } : {}),
+            ...((ctx?.data !== undefined) && { data: ctx.data }),
+            ...(ctx?.title && { title: ctx.title }),
             ...contextOverride
           }) as PageContext))
           setView(newView)
