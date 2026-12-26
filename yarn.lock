@@ -1295,7 +1295,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vue/reactivity@npm:3.5.48, @vue/reactivity@npm:^3.5.33":
+"@vue/reactivity@npm:3.5.48, @vue/reactivity@npm:^3.5.48":
   version: 3.5.48
   resolution: "@vue/reactivity@npm:3.5.48"
   dependencies:
@@ -4447,13 +4447,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"obug@npm:^2.1.1":
-  version: 2.1.4
-  resolution: "obug@npm:2.1.4"
-  checksum: 10c0/34a0ee97cd88573cfd97d384c2a79f07118ae5680d7e45d1de6e99c74eddefe145e8ca27a2db02195a1ee5fded5aa22b924869c842728c201b9f109a27d0ef19
-  languageName: node
-  linkType: hard
-
 "obug@npm:^3.0.0":
   version: 3.0.0
   resolution: "obug@npm:3.0.0"
@@ -5791,31 +5784,33 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unplugin-vue@npm:^7.2.0":
-  version: 7.2.0
-  resolution: "unplugin-vue@npm:7.2.0"
+"unplugin-vue@npm:^8.1.0":
+  version: 8.1.0
+  resolution: "unplugin-vue@npm:8.1.0"
   dependencies:
     "@jridgewell/gen-mapping": "npm:^0.3.13"
     "@jridgewell/trace-mapping": "npm:^0.3.31"
-    "@vue/reactivity": "npm:^3.5.33"
-    obug: "npm:^2.1.1"
-    unplugin: "npm:^3.0.0"
-    vite: "npm:^8.0.10"
+    "@vue/reactivity": "npm:^3.5.48"
+    obug: "npm:^3.0.0"
+    unplugin: "npm:^3.8.0"
+    vite: "npm:^8.4.5"
   peerDependencies:
-    vue: ^3.2.25
-  checksum: 10c0/be582aefa985ea65cd22c078da80755367514d9e761ef8d5b0846f3f4b8ab2e1a71804d8484c0b763aa1d3cc6f34c3a57eb4bdc6ff8c0dee4c246ecde1b19b2b
+    vue: ^3.2.25 || ^3.6.0-rc.15
+  checksum: 10c0/a93d6a0dcd0dd38403a21b4e5e3f37ef1f557cd654cd292f7f500f53b0bcce4832783741ca16e40a9c1eb528445d990ba9fd355aa0e7d1e9d1750293c54fbb53
   languageName: node
   linkType: hard
 
-"unplugin@npm:^3.0.0":
-  version: 3.3.0
-  resolution: "unplugin@npm:3.3.0"
+"unplugin@npm:^3.8.0":
+  version: 3.8.0
+  resolution: "unplugin@npm:3.8.0"
   dependencies:
     "@jridgewell/remapping": "npm:^2.3.5"
-    picomatch: "npm:^4.0.4"
+    "@rolldown/pluginutils": "npm:^1.1.2"
+    picomatch: "npm:^4.0.7"
     webpack-virtual-modules: "npm:^0.6.2"
   peerDependencies:
     "@farmfe/core": "*"
+    "@rsbuild/core": "*"
     "@rspack/core": "*"
     bun-types-no-globals: "*"
     esbuild: "*"
@@ -5826,6 +5821,8 @@ __metadata:
     webpack: "*"
   peerDependenciesMeta:
     "@farmfe/core":
+      optional: true
+    "@rsbuild/core":
       optional: true
     "@rspack/core":
       optional: true
@@ -5843,7 +5840,7 @@ __metadata:
       optional: true
     webpack:
       optional: true
-  checksum: 10c0/86ee7c7fde40ffa8260ddeba5da51800e35c6cdd41ee8a556ec3827357b5d2ee13dcbe4ea6820451bc6c2b05b35165f96c7bf20662114af5ed52183a74886404
+  checksum: 10c0/35a09e4f8d4717b022f9455603f6a9efab4f1a472a1cc8f97c29df05dd068929b85262c9c000bd90ee838efc85ef043f5be54e760cbda3fb5a153aa1f0a06d8f
   languageName: node
   linkType: hard
 
@@ -6004,7 +6001,7 @@ __metadata:
     jsdom: "npm:^31.3.0"
     tsdown: "npm:^0.23.13"
     typescript: "npm:^6.0.3"
-    unplugin-vue: "npm:^7.2.0"
+    unplugin-vue: "npm:^8.1.0"
     vike-lite: "workspace:*"
     vite: "npm:^8.4.6"
     vitest: "npm:^5.1.2"
@@ -6031,7 +6028,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"vite@npm:^8.0.10, vite@npm:^8.4.6":
+"vite@npm:^8.4.5, vite@npm:^8.4.6":
   version: 8.4.6
   resolution: "vite@npm:8.4.6"
   dependencies:
