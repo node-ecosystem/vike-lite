@@ -122,6 +122,8 @@ export function RouterApp(props: RouterProps): JSX.Element {
         globalThis.removeEventListener('vike-navigate', handleProgrammaticNavigate)
         globalThis.removeEventListener('vike-reload', handleProgrammaticReload)
       }
+    }, {
+      transparent: true // client-only effects must not consume hydration ids, or they misalign with the server render
     })
 
     createEffect(() => ({
@@ -228,6 +230,8 @@ export function RouterApp(props: RouterProps): JSX.Element {
 
       loadRoute(controller.signal)
       return () => controller.abort()
+    }, {
+      transparent: true // client-only effects must not consume hydration ids, or they misalign with the server render
     })
   }
 
