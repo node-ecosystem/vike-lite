@@ -7,14 +7,14 @@ export default function vikeLiteSvelte({
   svelte: svelteUserOptions = {}
 }: {
   /**
-   * true: use hydration of Svelte (better UX)
-   * false: destroys the SSR DOM and recreates the app (Client Takeover, no hydration mismatch)
-   * @default true
-   */
+  true: use hydration of Svelte (better UX)
+  false: destroys the SSR DOM and recreates the app (Client Takeover, no hydration mismatch)
+  @default true
+  */
   hydration?: boolean
   /**
-   * Advanced options passed directly to @sveltejs/vite-plugin-svelte
-   */
+  Advanced options passed directly to @sveltejs/vite-plugin-svelte
+  */
   svelte?: Partial<SvelteOptions>
 } = {}): PluginOption[] {
   // Ensures Vite pre-bundles svelte in dev and processes our raw .svelte/.ts source

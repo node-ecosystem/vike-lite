@@ -2,10 +2,10 @@ import type { PageContext } from '..'
 import { prependBase } from '../__internal/shared'
 
 /**
- * Change page programmatically on the client without reloading the browser.
- * 
- * @example navigate('/dashboard')
- */
+Change page programmatically on the client without reloading the browser.
+
+@example navigate('/dashboard')
+*/
 export function navigate(
   url: string,
   options?: {

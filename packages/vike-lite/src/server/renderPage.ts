@@ -234,8 +234,9 @@ export async function renderPage(
   try {
     const resolved = await buildPageContext(targetPathname, urlOriginal, headers, isJsonRequest)
     if (!resolved) {
-      if (isJsonRequest) return Response.json({ is404: true }, { status: 404 })
-      return renderErrorPage(urlOriginal, 404, targetPathname, headers, nonce)
+      return isJsonRequest
+        ? Response.json({ is404: true }, { status: 404 })
+        : renderErrorPage(urlOriginal, 404, targetPathname, headers, nonce)
     }
 
     const { pageContext, route, PageModule, HeadModule, LayoutModule } = resolved
@@ -289,7 +290,8 @@ export async function renderPage(
     }
 
     console.error('Render Error:', error)
-    if (isJsonRequest) return Response.json({ is500: true, data: cumulativeData }, { status: 500 })
-    return renderErrorPage(urlOriginal, 500, targetPathname, headers, nonce, error, cumulativeData)
+    return isJsonRequest
+      ? Response.json({ is500: true, data: cumulativeData }, { status: 500 })
+      : renderErrorPage(urlOriginal, 500, targetPathname, headers, nonce, error, cumulativeData)
   }
 }

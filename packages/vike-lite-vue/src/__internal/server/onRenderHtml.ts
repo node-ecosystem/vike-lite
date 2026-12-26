@@ -10,15 +10,15 @@ interface VueRenderContext extends RenderContext {
   Head?: Component
   Layout?: Component
   /**
-    * Enable client hydration (SSR + hydrate) or full client takeover (SPA mode).
-    * @default true
-    */
+  Enable client hydration (SSR + hydrate) or full client takeover (SPA mode).
+  @default true
+  */
   hydration?: boolean
   /**
-   * Stream the app markup via the Web Streams API (`ReadableStream`) instead of
-   * buffering it into a single string before sending it.
-   * @default true
-   */
+  Stream the app markup via the Web Streams API (`ReadableStream`) instead of
+  buffering it into a single string before sending it.
+  @default true
+  */
   streaming?: boolean
 }
 

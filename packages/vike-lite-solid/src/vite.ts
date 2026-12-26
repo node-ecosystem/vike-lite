@@ -8,23 +8,23 @@ export default function vikeLiteSolid({
   solid: solidUserOptions = {}
 }: {
   /** 
-   * true: use hydration of SolidJS (better UX)
-   * false: destroys the SSR DOM and recreates the app (Client Takeover, no hydration mismatch)
-   * @default true
-   */
+  true: use hydration of SolidJS (better UX)
+  false: destroys the SSR DOM and recreates the app (Client Takeover, no hydration mismatch)
+  @default true
+  */
   hydration?: boolean
   /**
-   * Stream the server-rendered app markup via the Web Streams API (`ReadableStream`)
-   * instead of buffering it into a single string before sending the response.
-   * Uses `@solidjs/web`'s `renderToStream`, so it works the same way on Node.js,
-   * Deno, Bun and Edge runtimes. Ignored when `hydration: false` (Client Takeover
-   * has no server-rendered app markup to stream).
-   * @default true
-   */
+  Stream the server-rendered app markup via the Web Streams API (`ReadableStream`)
+  instead of buffering it into a single string before sending the response.
+  Uses `@solidjs/web`'s `renderToStream`, so it works the same way on Node.js,
+  Deno, Bun and Edge runtimes. Ignored when `hydration: false` (Client Takeover
+  has no server-rendered app markup to stream).
+  @default true
+  */
   streaming?: boolean
   /** 
-   * Advanced options passed directly to @solidjs/vite-plugin
-   */
+  Advanced options passed directly to @solidjs/vite-plugin
+  */
   solid?: Partial<SolidOptions>
 } = {}): PluginOption[] {
   // Ensures Vite pre-bundles solid-js in dev and processes our raw .tsx source

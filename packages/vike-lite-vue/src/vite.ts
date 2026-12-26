@@ -8,22 +8,22 @@ export default function vikeLiteVue({
   vue: vueUserOptions = {}
 }: {
   /**
-   * true: enable Vue Hydration (better UX)
-   * false: destroy the SSR DOM and recreate the app (Client Takeover, no hydration mismatch)
-   * @default true
-   */
+  true: enable Vue Hydration (better UX)
+  false: destroy the SSR DOM and recreate the app (Client Takeover, no hydration mismatch)
+  @default true
+  */
   hydration?: boolean
   /**
-   * Stream the server-rendered app markup via the Web Streams API (`ReadableStream`)
-   * instead of buffering it into a single string before sending the response.
-   * Uses `@vue/server-renderer`'s `renderToWebStream`, so it works the same way
-   * on Node.js, Deno, Bun and Edge runtimes.
-   * @default true
-   */
+  Stream the server-rendered app markup via the Web Streams API (`ReadableStream`)
+  instead of buffering it into a single string before sending the response.
+  Uses `@vue/server-renderer`'s `renderToWebStream`, so it works the same way
+  on Node.js, Deno, Bun and Edge runtimes.
+  @default true
+  */
   streaming?: boolean
   /**
-   * Advanced options passed directly to @vitejs/plugin-vue
-   */
+  Advanced options passed directly to @vitejs/plugin-vue
+  */
   vue?: Partial<VueOptions>
 } = {}): PluginOption[] {
   const adapter = createFrameworkAdapterPlugin({ packageName: 'vike-lite-vue', hydration, streaming })

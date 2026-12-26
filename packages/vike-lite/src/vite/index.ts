@@ -21,41 +21,41 @@ export default function vikeLite({
   analizeDependencies = false
 }: {
   /**
-   * The directory where your page components are located.
-   * This is where the plugin will look for your page files to generate routes.
-   * @default 'pages'
-   */
+  The directory where your page components are located.
+  This is where the plugin will look for your page files to generate routes.
+  @default 'pages'
+  */
   pagesDir?: string
   /**
-   * The prefix for your API routes.
-   * @default '/api'
-   */
+  The prefix for your API routes.
+  @default '/api'
+  */
   apiPrefix?: string
   /**
-   * Whether to prerender the pages by default.
-   * Individual pages can override this via +prerender.ts.
-   * @default false
-   */
+  Whether to prerender the pages by default.
+  Individual pages can override this via +prerender.ts.
+  @default false
+  */
   prerender?: boolean
   /**
-   * The entry point for your server application code.
-   * This is where you can define custom server logic, such as API routes or middleware.
-   * The build will produce dist/server/index.mjs, which is the entry point for your server application.
-   * If false disable the server entry.
-   * @default undefined
+  The entry point for your server application code.
+  This is where you can define custom server logic, such as API routes or middleware.
+  The build will produce dist/server/index.mjs, which is the entry point for your server application.
+  If false disable the server entry.
+  @default undefined
   */
   serverEntry?: string | false
   /**
-   * Whether to print, at the end of the production build, a table cross-referencing
-   * every package.json dependency (dependencies/devDependencies/peerDependencies)
-   * with whether it was actually bundled/externalized by the client and/or server
-   * build, plus a suggested fix when something looks misplaced or unused (e.g. a
-   * devDependency required at runtime, which would break `npm ci --omit=dev`).
-   * Useful to audit bundle composition and catch production-breaking dependency
-   * mistakes, but adds console output on every production build, so it's disabled
-   * by default.
-   * @default false
-   */
+  Whether to print, at the end of the production build, a table cross-referencing
+  every package.json dependency (dependencies/devDependencies/peerDependencies)
+  with whether it was actually bundled/externalized by the client and/or server
+  build, plus a suggested fix when something looks misplaced or unused (e.g. a
+  devDependency required at runtime, which would break `npm ci --omit=dev`).
+  Useful to audit bundle composition and catch production-breaking dependency
+  mistakes, but adds console output on every production build, so it's disabled
+  by default.
+  @default false
+  */
   analizeDependencies?: boolean
 } = {}): Plugin {
   const isProd = process.env.NODE_ENV === 'production'
@@ -180,8 +180,7 @@ export default function vikeLite({
                       {
                         name: 'vendor',
                         test(moduleId) {
-                          if (/[\\/](node_modules|\.yarn)[\\/]/.test(moduleId)) return true
-                          return !moduleId.startsWith('\0') && !moduleId.startsWith(viteConfigRoot)
+                          return /[\\/](node_modules|\.yarn)[\\/]/.test(moduleId) ? true : !moduleId.startsWith('\0') && !moduleId.startsWith(viteConfigRoot)
                         },
                         priority: 20,
                         minSize: 20_000
@@ -449,17 +448,19 @@ export default function vikeLite({
               }
             }
 
-            if (shouldPrerender) {
-              if (route.path.includes(':') && dynamicUrls.length === 0) {
-                console.warn(`⚠️ Skipping dynamic route ${route.path}: no URLs provided by +prerender. Return an array of URLs to prerender it.`)
-                continue
-              }
-              // Skip dynamic routes without explicit URLs (they need +prerender.ts returning URLs)
-              if (!route.path.includes(':')) {
-                urlsToPrerender.add(route.path)
-              }
-              for (const url of dynamicUrls) urlsToPrerender.add(url)
+            if (!shouldPrerender) {
+              continue
             }
+
+            if (route.path.includes(':') && dynamicUrls.length === 0) {
+              console.warn(`⚠️ Skipping dynamic route ${route.path}: no URLs provided by +prerender. Return an array of URLs to prerender it.`)
+              continue
+            }
+            // Skip dynamic routes without explicit URLs (they need +prerender.ts returning URLs)
+            if (!route.path.includes(':')) {
+              urlsToPrerender.add(route.path)
+            }
+            for (const url of dynamicUrls) urlsToPrerender.add(url)
           }
 
           if (urlsToPrerender.size === 0) {

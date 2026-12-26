@@ -2,11 +2,11 @@ import { getContext } from 'svelte'
 import { pageContextKey, type InternalContextValue } from '../shared/globalContext'
 
 /**
- * Hook dedicated to `data` for convenience. Returns a reactive getter (`.current`)
- * plus a setter, mirroring the `[ComputedRef, setData]` shape of vike-lite-vue's
- * `useData` — Svelte's rune-based reactivity is the closest match to Vue's
- * `computed()`/`ref()` model among the three existing adapters.
- */
+Hook dedicated to `data` for convenience. Returns a reactive getter (`.current`)
+plus a setter, mirroring the `[ComputedRef, setData]` shape of vike-lite-vue's
+`useData` — Svelte's rune-based reactivity is the closest match to Vue's
+`computed()`/`ref()` model among the three existing adapters.
+*/
 export function useData<Data = unknown>(): [{ readonly current: Data }, (updater: Data | ((prev: Data) => Data)) => void] {
   const ctx = getContext(pageContextKey) as InternalContextValue<Data> | undefined
   if (!ctx) throw new Error('useData() must be called inside a page rendered by vike-lite-svelte')

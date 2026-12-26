@@ -14,8 +14,9 @@ function getClientSideUrl(target: HTMLAnchorElement | null): URL | null {
   try {
     const url = new URL(target.href, globalThis.location.href)
     // Ignore strange protocols (mailto:, blob:) and external links (google.com)
-    if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.origin !== globalThis.location.origin) return null
-    return url
+    return ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.origin !== globalThis.location.origin)
+      ? null
+      : url
   } catch {
     return null // Invalid URL
   }
@@ -73,11 +74,11 @@ export interface ViewComponents<TComponent = unknown> {
 }
 
 /**
- * Shape of a dynamically-imported `+Page`/`+Layout`/`+Head` module. The actual
- * component type isn't statically known here (it's whatever the framework
- * adapter's JSX/template runtime expects) — callers of `loadViewModules`
- * specify it via the `TComponent` type param instead.
- */
+Shape of a dynamically-imported `+Page`/`+Layout`/`+Head` module. The actual
+component type isn't statically known here (it's whatever the framework
+adapter's JSX/template runtime expects) — callers of `loadViewModules`
+specify it via the `TComponent` type param instead.
+*/
 interface ViewModule {
   default?: unknown
   Page?: unknown
@@ -92,9 +93,9 @@ interface RouteModuleLoaders {
 }
 
 /**
- * Load a route's Page/Layout/Head modules in parallel and resolve each
- * module's export (named export first, falling back to the default export).
- */
+Load a route's Page/Layout/Head modules in parallel and resolve each
+module's export (named export first, falling back to the default export).
+*/
 export async function loadViewModules<TComponent = unknown>(
   route: RouteModuleLoaders
 ): Promise<ViewComponents<TComponent>> {
@@ -111,15 +112,17 @@ export async function loadViewModules<TComponent = unknown>(
 }
 
 /**
- * Build the URL of the `+data`/`+title` JSON endpoint for a given pathname
- * (e.g. base "/my-app" and path "/about" → "/my-app/about.pageContext.json").
- */
+Build the URL of the `+data`/`+title` JSON endpoint for a given pathname
+(e.g. base "/my-app" and path "/about" → "/my-app/about.pageContext.json").
+*/
 export function buildPageContextJsonUrl(pathname: string, search: string): string {
   const jsonTarget = pathname === '/' ? '/index' : pathname
   return `${BASE_URL}${jsonTarget}.pageContext.json${search}`
 }
 
-/** Shape of a `.pageContext.json` payload as produced by the server-side `+data`/`+title` hooks. */
+/**
+Shape of a `.pageContext.json` payload as produced by the server-side `+data`/`+title` hooks.
+*/
 export interface PageContextJson {
   data?: unknown
   title?: string
@@ -131,9 +134,9 @@ export interface PageContextJson {
 }
 
 /**
- * Fetch and parse a `.pageContext.json` endpoint, throwing a descriptive error
- * if a proxy/CDN intercepted the request with a non-JSON response.
- */
+Fetch and parse a `.pageContext.json` endpoint, throwing a descriptive error
+if a proxy/CDN intercepted the request with a non-JSON response.
+*/
 export async function fetchPageContextJson(
   jsonUrl: string,
   options: { signal: AbortSignal; cache?: RequestCache }
@@ -156,9 +159,9 @@ interface PrefetchableRoute {
 }
 
 /**
- * Create a per-router-instance prefetcher that loads a route's modules at most once
- * (e.g. on link hover/focus), retrying later if the load failed.
- */
+Create a per-router-instance prefetcher that loads a route's modules at most once
+(e.g. on link hover/focus), retrying later if the load failed.
+*/
 export function createRoutePrefetcher() {
   const prefetchedModules = new Set<string>()
   return function prefetchRoute(route: PrefetchableRoute) {
@@ -180,10 +183,10 @@ const RELOAD_GUARD_KEY = 'vike-lite:reload-guard'
 const RELOAD_GUARD_WINDOW_MS = 10_000
 
 /**
- * Detect a stale module graph error (dev server restarted / new build deployed) and
- * force a full browser reload, guarded against reload loops via sessionStorage.
- * Returns true if a reload was triggered — the caller should stop further error handling.
- */
+Detect a stale module graph error (dev server restarted / new build deployed) and
+force a full browser reload, guarded against reload loops via sessionStorage.
+Returns true if a reload was triggered — the caller should stop further error handling.
+*/
 export function tryRecoverFromStaleModuleGraph(message: string, urlToReload: string): boolean {
   if (!STALE_MODULE_GRAPH_PATTERN.test(message)) return false
   const last = Number(sessionStorage.getItem(RELOAD_GUARD_KEY) ?? 0)
@@ -195,10 +198,10 @@ export function tryRecoverFromStaleModuleGraph(message: string, urlToReload: str
 }
 
 /**
- * Stamp the client-only flags that every `PageContextClient` requires (`isClientSide`,
- * `isHydration`) onto the raw context blob the server injected via `window.__PAGE_CONTEXT__`.
- * Centralized so every adapter sets these consistently instead of some silently omitting them.
- */
+Stamp the client-only flags that every `PageContextClient` requires (`isClientSide`,
+`isHydration`) onto the raw context blob the server injected via `window.__PAGE_CONTEXT__`.
+Centralized so every adapter sets these consistently instead of some silently omitting them.
+*/
 export function buildInitialClientContext<T extends object>(
   rawContext: T | undefined,
   isHydration: boolean
@@ -211,12 +214,12 @@ export function buildInitialClientContext<T extends object>(
 }
 
 /**
- * Build the pageContext object for a completed client-side navigation. Centralized
- * here (rather than each adapter constructing its own object literal) so the
- * required `isClientSide`/`isHydration` flags can never be silently omitted —
- * every adapter previously had to remember to add them by hand, and more than
- * one forgot, silently dropping the flags from `pageContext` on every navigation.
- */
+Build the pageContext object for a completed client-side navigation. Centralized
+here (rather than each adapter constructing its own object literal) so the
+required `isClientSide`/`isHydration` flags can never be silently omitted —
+every adapter previously had to remember to add them by hand, and more than
+one forgot, silently dropping the flags from `pageContext` on every navigation.
+*/
 export function buildNavigationPageContext<T extends object>(
   fields: T
 ): T & { isClientSide: true; isHydration: false } {
@@ -231,12 +234,12 @@ interface HydrationInitialContext {
 }
 
 /**
- * Resolve the Page/Layout/Head modules to hydrate with, matching what the server
- * actually rendered into the HTML: the error route's modules when the server
- * reported a 404/500/error, otherwise the modules of the route matching the
- * initial pathname. Returns a null view when hydration isn't happening (client
- * takeover) — the router's own first-load effect performs the initial load instead.
- */
+Resolve the Page/Layout/Head modules to hydrate with, matching what the server
+actually rendered into the HTML: the error route's modules when the server
+reported a 404/500/error, otherwise the modules of the route matching the
+initial pathname. Returns a null view when hydration isn't happening (client
+takeover) — the router's own first-load effect performs the initial load instead.
+*/
 export async function resolveHydrationView<TComponent = unknown>(
   initialContext: HydrationInitialContext,
   isHydration: boolean,
@@ -256,13 +259,13 @@ export async function resolveHydrationView<TComponent = unknown>(
 }
 
 /**
- * Consume the server-injected initial context if it still matches the given pathname
- * (i.e. this is the very first client-side route load, right after SSR hydration/render).
- * Clears the global reference so a later remount at the same pathname (e.g. React
- * StrictMode double-invoke in dev) triggers a real fetch instead of being mistaken
- * for the original initial load. Returns true if consumed — the caller should skip
- * loading for this run.
- */
+Consume the server-injected initial context if it still matches the given pathname
+(i.e. this is the very first client-side route load, right after SSR hydration/render).
+Clears the global reference so a later remount at the same pathname (e.g. React
+StrictMode double-invoke in dev) triggers a real fetch instead of being mistaken
+for the original initial load. Returns true if consumed — the caller should skip
+loading for this run.
+*/
 export function consumeMatchingInitialContext(pathname: string): boolean {
   if (globalThis.__PAGE_CONTEXT__?.urlPathname !== pathname) return false
   globalThis.__PAGE_CONTEXT__ = undefined

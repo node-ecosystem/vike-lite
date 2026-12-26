@@ -2,26 +2,30 @@ import type { Plugin } from 'vite'
 
 // TODO only used by vike-lite-solid, but not by vike-lite-react and vike-lite-vue (that uses unplugin-vue). Should we move this to vike-lite-solid/vite?
 /**
- * Creates the Vite plugin that configures dev-server pre-bundling and SSR externalization
- * for framework adapters (e.g. vike-lite-solid, vike-lite-vue) that export raw, uncompiled
- * source files (.tsx/.vue) instead of a pre-built dist. Those adapters need:
- *  - `optimizeDeps.include`: eagerly pre-bundle the framework runtime (e.g. `solid-js`, `vue`)
- *    so the dev server doesn't re-bundle it on every page navigation.
- *  - `optimizeDeps.exclude` + `ssr.noExternal`: prevent Vite from treating the adapter package
- *    as an opaque, externalizable dependency, so its raw JSX/SFC source is instead processed
- *    by the framework's own Vite plugin (e.g. @solidjs/vite-plugin, @vitejs/plugin-vue) both in
- *    dev and during the SSR build.
- *
- * This centralizes logic that is otherwise identical across every `vike-lite-*` package
- * that ships raw source files.
- */
+Creates the Vite plugin that configures dev-server pre-bundling and SSR externalization
+for framework adapters (e.g. vike-lite-solid, vike-lite-vue) that export raw, uncompiled
+source files (.tsx/.vue) instead of a pre-built dist. Those adapters need:
+ - `optimizeDeps.include`: eagerly pre-bundle the framework runtime (e.g. `solid-js`, `vue`)
+   so the dev server doesn't re-bundle it on every page navigation.
+ - `optimizeDeps.exclude` + `ssr.noExternal`: prevent Vite from treating the adapter package
+   as an opaque, externalizable dependency, so its raw JSX/SFC source is instead processed
+   by the framework's own Vite plugin (e.g. @solidjs/vite-plugin, @vitejs/plugin-vue) both in
+   dev and during the SSR build.
+
+This centralizes logic that is otherwise identical across every `vike-lite-*` package
+that ships raw source files.
+*/
 export function createDepsConfigPlugin({
   packageName,
   optimizeDepsInclude
 }: {
-  /** The framework adapter's package name, e.g. 'vike-lite-solid'. */
+  /**
+  The framework adapter's package name, e.g. 'vike-lite-solid'.
+  */
   packageName: string
-  /** Framework runtime packages to eagerly pre-bundle, e.g. ['solid-js']. */
+  /**
+  Framework runtime packages to eagerly pre-bundle, e.g. ['solid-js'].
+  */
   optimizeDepsInclude: string[]
 }): Plugin {
   return {
@@ -50,28 +54,32 @@ export function createDepsConfigPlugin({
 }
 
 /**
- * Creates the Vite plugin that wires a UI framework adapter (react/vue/solid) into vike-lite,
- * by providing the virtual `virtual:vike-lite/client` and `virtual:vike-lite/server` modules
- * that vike-lite's core plugin reads to discover the framework's onRenderClient/onRenderHtml hooks.
- *
- * This centralizes logic that is otherwise identical across every `vike-lite-*` package.
- */
+Creates the Vite plugin that wires a UI framework adapter (react/vue/solid) into vike-lite,
+by providing the virtual `virtual:vike-lite/client` and `virtual:vike-lite/server` modules
+that vike-lite's core plugin reads to discover the framework's onRenderClient/onRenderHtml hooks.
+
+This centralizes logic that is otherwise identical across every `vike-lite-*` package.
+*/
 export function createFrameworkAdapterPlugin({
   packageName,
   hydration = true,
   streaming = true
 }: {
-  /** The framework adapter's package name, e.g. 'vike-lite-react'. */
+  /**
+  The framework adapter's package name, e.g. 'vike-lite-react'.
+  */
   packageName: string
-  /** @default true */
+  /**
+  @default true
+  */
   hydration?: boolean
   /**
-   * Stream the server-rendered app markup via the framework's Web Streams-based
-   * SSR API instead of buffering it into a single string. Threaded through to
-   * `onRenderHtml` the same way `hydration` is. Ignored by adapters whose
-   * `onRenderHtml` doesn't accept a `streaming` option.
-   * @default true
-   */
+  Stream the server-rendered app markup via the framework's Web Streams-based
+  SSR API instead of buffering it into a single string. Threaded through to
+  `onRenderHtml` the same way `hydration` is. Ignored by adapters whose
+  `onRenderHtml` doesn't accept a `streaming` option.
+  @default true
+  */
   streaming?: boolean
 }): Plugin {
   const virtualClientId = 'virtual:vike-lite/client'
