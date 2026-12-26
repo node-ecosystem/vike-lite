@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@vitest/coverage-v8": "^5.1.2",
     "@yarnpkg/sdks": "^3.3.2",
     "eslint": "^10.17.0",
     "eslint-plugin-react": "^7.37.5",
@@ -47,7 +47,8 @@
     "jsdom": "^30.0.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
-    "vitest": "^4.1.10",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
     "vue-eslint-parser": "^10.5.1"
   },
   "packageManager": "yarn@4.19.0",

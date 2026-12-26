@@ -61,14 +61,14 @@
     "@solidjs/vite-plugin": "^3.0.1",
     "@solidjs/web": "^2.0.6",
     "@testing-library/dom": "^10.4.1",
-    "@testing-library/jest-dom": "^7.0.0",
+    "@testing-library/jest-dom": "^7.0.1",
     "@types/node": "^26.6.12",
     "jsdom": "^30.0.1",
     "solid-js": "^2.0.6",
     "tsdown": "^0.22.14",
     "vike-lite": "workspace:*",
     "vite": "^8.4.6",
-    "vitest": "^4.1.10"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@solidjs/vite-plugin": ">=3",
