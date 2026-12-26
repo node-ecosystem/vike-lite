@@ -1,6 +1,5 @@
+import { NoHydration, generateHydrationScript, renderToStream, renderToString } from '@solidjs/web'
 import type { Component, ParentComponent } from 'solid-js'
-import { renderToStringAsync, renderToStream, NoHydration, generateHydrationScript, renderToString } from 'solid-js/web'
-import { Dynamic } from 'solid-js/web'
 import { renderHtmlShell, renderHtmlShellStream } from 'vike-lite/__internal/server'
 import type { RenderContext } from 'vike-lite/__internal/shared'
 
@@ -37,7 +36,7 @@ export async function onRenderHtml({
   const headHtml = Head ? renderToString(() => (
     <NoHydration>
       <PageContextProvider pageContext={pageContext} setPageContext={() => { }}>
-        <Dynamic component={Head} />
+        <Head />
       </PageContextProvider>
     </NoHydration>
   )) : ''
@@ -59,23 +58,18 @@ export async function onRenderHtml({
   )
 
   if (streaming) {
-    // solid-js/web's renderToStream() writes markup chunks as they resolve (e.g. past
-    // <Suspense> boundaries). It exposes `pipeTo(writable: WritableStream)`, a standard
-    // WHATWG Writable — piping it into a TransformStream gives us a plain `ReadableStream`
+    // @solidjs/web's renderToStream() writes markup chunks as they resolve (e.g. past
+    // <Loading> boundaries). Its `readable` is a standard WHATWG `ReadableStream`
     // that reads identically on Node.js, Deno, Bun and Edge runtimes.
-    const { readable, writable } = new TransformStream<string, string>()
-    try { renderToStream(renderApp, { nonce }).pipeTo(writable) } catch (error: unknown) {
-      // The shell has already started streaming to the client by this point,
-      // so an error page can no longer be swapped in — just report it.
-      console.error('[vike-lite-solid] Streaming render error:', error)
-    }
+    const appStream = renderToStream(renderApp, { nonce }).readable
     return renderHtmlShellStream({
-      pageTitleTag, cssLinks, jsPreloads, headHtml, appStream: readable, serializedContext, entryClient, nonce,
+      pageTitleTag, cssLinks, jsPreloads, headHtml, appStream, serializedContext, entryClient, nonce,
       extraHeadHtml: hydrationScript
     })
   }
 
-  const appHtml = await renderToStringAsync(renderApp)
+  // renderToStream() is thenable: awaiting it resolves the fully-buffered markup
+  const appHtml = await renderToStream(renderApp, { nonce })
 
   return renderHtmlShell({
     pageTitleTag, cssLinks, jsPreloads, headHtml, appHtml, serializedContext, entryClient, nonce,

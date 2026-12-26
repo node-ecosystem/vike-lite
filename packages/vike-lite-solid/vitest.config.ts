@@ -1,16 +1,10 @@
-import solidPlugin from 'vite-plugin-solid'
+import solidPlugin from '@solidjs/vite-plugin'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  plugins: [solidPlugin({ hot: false })],
-  resolve: {
-    conditions: ['browser']
-  },
+  plugins: [solidPlugin({ refresh: false })],
   test: {
     environment: 'jsdom',
-    setupFiles: ['./test/jest-dom.setup.ts'],
-    server: {
-      deps: { inline: [/solid-js/] }
-    }
+    setupFiles: ['./test/jest-dom.setup.ts']
   }
 })

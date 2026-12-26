@@ -1,18 +1,7 @@
-import { createSignal, onMount, sharedConfig } from 'solid-js'
+import { createSignal, onSettled } from 'solid-js'
 
-let isHydrated: () => boolean
-let setHydrated: (val: boolean) => void
-
-// This block is executed only once when the file is imported
-if (sharedConfig.context) {
-  // SSR: on the server (or the very first moment of hydration) it will always be false
-  isHydrated = () => false
-} else {
-  // CSR: we are on the client, we use a real signal
-  const [hydrated, set] = createSignal(false)
-  isHydrated = hydrated
-  setHydrated = set
-}
+// On the server this signal is never written, so it always reads `false`
+const [isHydrated, setHydrated] = createSignal(false)
 
 /**
  * Hook to safely render client-only components without triggering Hydration Mismatch.
@@ -32,10 +21,10 @@ if (sharedConfig.context) {
  * ```
  */
 export function useHydrated() {
-  onMount(() => {
+  onSettled(() => {
     // ONLY on Client AFTER hydration
     // Update the global signal, so all listening components re-render
-    if (setHydrated) setHydrated(true)
+    setHydrated(true)
   })
 
   return isHydrated

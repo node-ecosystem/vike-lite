@@ -9,7 +9,7 @@ Streaming is built entirely on the standard Web Streams API (`ReadableStream`), 
 | - | - | -
 | `vike-lite-react` | `react-dom/server.edge`'s `renderToReadableStream` | ✅
 | `vike-lite-vue` | `@vue/server-renderer`'s `renderToWebStream` | ✅
-| `vike-lite-solid` | `solid-js/web`'s `renderToStream` | ✅
+| `vike-lite-solid` | `@solidjs/web`'s `renderToStream` | ✅
 | `vike-lite-svelte` | _not available_ | ❌
 
 > 💡 **Note:** Svelte is intentionally excluded. `svelte/server`'s `render()` returns fully-buffered markup synchronously and currently has no async/streaming SSR API to hook into. This will be revisited if Svelte ships one.

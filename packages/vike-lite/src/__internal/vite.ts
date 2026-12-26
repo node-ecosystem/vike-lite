@@ -9,7 +9,7 @@ import type { Plugin } from 'vite'
  *    so the dev server doesn't re-bundle it on every page navigation.
  *  - `optimizeDeps.exclude` + `ssr.noExternal`: prevent Vite from treating the adapter package
  *    as an opaque, externalizable dependency, so its raw JSX/SFC source is instead processed
- *    by the framework's own Vite plugin (e.g. vite-plugin-solid, @vitejs/plugin-vue) both in
+ *    by the framework's own Vite plugin (e.g. @solidjs/vite-plugin, @vitejs/plugin-vue) both in
  *    dev and during the SSR build.
  *
  * This centralizes logic that is otherwise identical across every `vike-lite-*` package

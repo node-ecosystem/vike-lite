@@ -4,20 +4,22 @@
 The official SolidJS integration for `vike-lite`. It provides seamless Server-Side Rendering (SSR), Static Site Generation (SSG), and client hydration out of the box, with a focus on minimalism and performance.
 
 ### ⚙️ Install
-You need to install both `vike-lite-solid` and the official Vite plugin for SolidJS (`vite-plugin-solid`).
+You need to install both `vike-lite-solid` and the official Vite plugin for SolidJS (`@solidjs/vite-plugin`).
+SolidJS 2 (`solid-js` and `@solidjs/web`) and Node.js `>=22.12.0` are required.
+Set `"jsxImportSource": "@solidjs/web"` in your `tsconfig.json`.
 
 ```sh
 # npm
-npm install -D vike-lite-solid vite-plugin-solid
-npm install solid-js
+npm install -D vike-lite-solid @solidjs/vite-plugin
+npm install solid-js @solidjs/web
 
 # pnpm
-pnpm add -D vike-lite-solid vite-plugin-solid
-pnpm add solid-js
+pnpm add -D vike-lite-solid @solidjs/vite-plugin
+pnpm add solid-js @solidjs/web
 
 # yarn
-yarn add -D vike-lite-solid vite-plugin-solid
-yarn add solid-js
+yarn add -D vike-lite-solid @solidjs/vite-plugin
+yarn add solid-js @solidjs/web
 ```
 
 ### 🛠️ Vite Plugin
@@ -38,7 +40,7 @@ export default {
       hydration: true,
       // Default is `true` that enables HTML Streaming
       streaming: true
-      // Advanced: pass options directly to the underlying vite-plugin-solid
+      // Advanced: pass options directly to the underlying @solidjs/vite-plugin
       solid: {
         babel: {
           plugins: [
@@ -54,8 +56,8 @@ export default {
 | Option | Type | Default | Description
 | - | - | - | -
 | `hydration` | `boolean` | `true` | When `true`, the server renders the page to HTML and the client hydrates it. When `false`, the client discards the server-rendered HTML on load and mounts a fresh tree — useful for highly interactive pages where paying the hydration-mismatch tax isn't worth it.
-| `streaming` | `boolean` | `true` | When `true`, streams the server-rendered app markup via the Web Streams API (`ReadableStream`, using `solid-js/web`'s `renderToStream`) instead of buffering it into a single string before sending the response. Works identically on Node.js, Deno, Bun and Edge runtimes. Ignored when `hydration: false` (Client Takeover has no server-rendered app markup to stream).
-| `solid` | `Options` (from `vite-plugin-solid`) | `{}` | Passed through to the underlying `vite-plugin-solid` instance. Use this for custom Babel plugins or any other low-level Solid compiler setting.
+| `streaming` | `boolean` | `true` | When `true`, streams the server-rendered app markup via the Web Streams API (`ReadableStream`, using `@solidjs/web`'s `renderToStream`) instead of buffering it into a single string before sending the response. Works identically on Node.js, Deno, Bun and Edge runtimes. Ignored when `hydration: false` (Client Takeover has no server-rendered app markup to stream).
+| `solid` | `Options` (from `@solidjs/vite-plugin`) | `{}` | Passed through to the underlying `@solidjs/vite-plugin` instance. Use this for custom Babel plugins or any other low-level Solid compiler setting.
 
 ### 🪝 Hooks
 
@@ -76,7 +78,7 @@ const Page: Component = () => {
   return (
     <div>
       <h1>{data.title}</h1>
-      <button onClick={() => setData('title', 'Updated Title!')}>
+      <button onClick={() => setData(draft => { draft.title = 'Updated Title!' })}>
         Update Data
       </button>
     </div>
