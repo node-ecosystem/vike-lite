@@ -46,7 +46,7 @@ export function extractPkgName(id: string): string | null {
 
   // 1. Resolve paths inside node_modules (handles pnpm/yarn nested structure)
   // Using matchAll and grabbing the last match ensures we bypass '.pnpm' virtual stores
-  const matches = [...normalized.matchAll(/(?:node_modules|\.yarn(?:\/__virtual__)?)\/(@[^/]+\/[^/]+|[^/]+)/g)]
+  const matches = normalized.matchAll(/(?:node_modules|\.yarn(?:\/__virtual__)?)\/(@[^/]+\/[^/]+|[^/]+)/g).toArray()
   if (matches.length > 0) {
     const pkg = matches.at(-1)![1]!
     if (pkg !== '.pnpm') return pkg
@@ -83,17 +83,17 @@ export function printDependencyReport(bundleReports: BundleReports, projectDepen
     let alert
     let color
     // 🚨 FATAL: Dev dependency, but it's externalized. 
-    if (meta.type === 'dev' && externalAnywhere) {
+    if (externalAnywhere && meta.type === 'dev') {
       alert = '🚨 ~ move to dependencies'
       color = '\u{1B}[31m' // red
     }
     // 💡/🗑️ UNUSED: Standard dependency, but completely missing from the build.
-    else if (meta.type === '' && !usedAnywhere) {
+    else if (!usedAnywhere && meta.type === '') {
       alert = '💡/🗑️  ~ move to devDependencies or remove'
       color = '\u{1B}[90m' // gray
     }
     // 💡 OPTIMIZATION: Standard dependency, but 100% bundled.
-    else if (meta.type === '' && usedAnywhere && !externalAnywhere) {
+    else if (usedAnywhere && !externalAnywhere && meta.type === '') {
       alert = '💡 ~ safely bundled, move to devDependencies'
       color = '\u{1B}[34m' // blue
     }

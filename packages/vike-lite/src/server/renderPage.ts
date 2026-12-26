@@ -256,7 +256,6 @@ export async function renderPage(
 
     return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } })
   } catch (error) {
-    const cumulativeData = (error as { cumulativeData?: unknown } | null)?.cumulativeData
     if (error instanceof AbortRedirect) {
       // Add the base path if the URL is internal
       let redirectUrl = error.url
@@ -269,6 +268,7 @@ export async function renderPage(
         : new Response(null, { status: error.statusCode, headers: { Location: redirectUrl } })
     }
 
+    const cumulativeData = (error as { cumulativeData?: unknown } | null)?.cumulativeData
     if (error instanceof AbortRender) {
       if (isJsonRequest) {
         // If the user is navigating in SPA mode and the +data.ts does "throw render(404)"
