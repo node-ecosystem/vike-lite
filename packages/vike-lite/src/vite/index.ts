@@ -144,12 +144,11 @@ export default function vikeLite({
                   entryFileNames: 'assets/[name].[hash].js',
                   // Pages and shared chunks
                   chunkFileNames: (chunkInfo) => {
-                    // If the chunk belongs to a page, put it in entries
-                    if (chunkInfo.facadeModuleId?.includes(`/${pagesDir}/`)) {
-                      return 'assets/pages/[name].[hash].js'
-                    }
-                    // Common chunk
-                    return 'assets/chunks/[name].[hash].js'
+                    return chunkInfo.facadeModuleId?.includes(`/${pagesDir}/`)
+                      // If the chunk belongs to a page, put it in entries
+                      ? 'assets/pages/[name].[hash].js'
+                      // Common chunk
+                      : 'assets/chunks/[name].[hash].js'
                   },
                   // Static (File CSS, images, font, svg etc.)
                   assetFileNames: 'assets/static/[name].[hash][extname]',
@@ -223,12 +222,11 @@ export default function vikeLite({
                   format: 'esm',
                   entryFileNames: '[name].mjs',
                   chunkFileNames: (chunkInfo) => {
-                    // If the chunk belongs to a page, put it in entries
-                    if (chunkInfo.facadeModuleId?.includes(`/${pagesDir}/`)) {
-                      return 'assets/pages/[name].[hash].mjs'
-                    }
-                    // Common chunk
-                    return 'assets/chunks/[name].[hash].mjs'
+                    return chunkInfo.facadeModuleId?.includes(`/${pagesDir}/`)
+                      // If the chunk belongs to a page, put it in entries
+                      ? 'assets/pages/[name].[hash].mjs'
+                      // Common chunk
+                      : 'assets/chunks/[name].[hash].mjs'
                   }
                 }
               }

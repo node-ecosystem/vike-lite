@@ -262,13 +262,11 @@ export async function renderPage(
       let redirectUrl = error.url
       if (redirectUrl.startsWith('/')) redirectUrl = BASE_URL + (redirectUrl === '/' ? '' : redirectUrl)
 
-      // If the user is navigating in SPA mode, tell the Solid router to redirect
-      if (isJsonRequest) {
-        return Response.json({ _redirect: redirectUrl }, { status: 200 })
-      }
-
-      // If it's the first load or SSR, use the native HTTP redirect
-      return new Response(null, { status: error.statusCode, headers: { Location: redirectUrl } })
+      return isJsonRequest
+        // If the user is navigating in SPA mode, tell the Solid router to redirect
+        ? Response.json({ _redirect: redirectUrl }, { status: 200 })
+        // If it's the first load or SSR, use the native HTTP redirect
+        : new Response(null, { status: error.statusCode, headers: { Location: redirectUrl } })
     }
 
     if (error instanceof AbortRender) {

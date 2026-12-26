@@ -29,9 +29,9 @@ export async function injectFOUCStyles(server: ViteDevServer, html: string): Pro
   const cssContent = [...styles].join('')
   const headEndIndex = html.lastIndexOf('</head>')
 
-  // Safety check: if for some reason there's no </head>, don't break anything
-  if (headEndIndex === -1) return html
-
-  // Inject the style block before the closing </head>
-  return `${html.slice(0, headEndIndex)}<style type="text/css" data-vite-dev-fouc>${cssContent}</style>${html.slice(headEndIndex)}`
+  return headEndIndex === -1
+    // Safety check: if for some reason there's no </head>, don't break anything
+    ? html
+    // Inject the style block before the closing </head>
+    : `${html.slice(0, headEndIndex)}<style type="text/css" data-vite-dev-fouc>${cssContent}</style>${html.slice(headEndIndex)}`
 }

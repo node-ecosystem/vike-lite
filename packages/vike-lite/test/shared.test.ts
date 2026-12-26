@@ -17,9 +17,8 @@ describe('vike-lite shared utils', () => {
     it('escapes parentheses and brackets so they do not throw when compiled', () => {
       const dangerous = 'pages(v1)[beta]+{x}'
       const escaped = escapeRegex(dangerous)
-      let re: RegExp | undefined
       // Would throw "Invalid regular expression" if left unescaped
-      re = new RegExp(escaped)
+      const re = new RegExp(escaped)
       ok(re.test(dangerous))
       ok(!re.test('pagesv1betax'))
     })
