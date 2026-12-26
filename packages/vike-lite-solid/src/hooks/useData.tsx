@@ -1,4 +1,4 @@
-import { useContext, type StoreSetter } from 'solid-js'
+import { untrack, useContext, type StoreSetter } from 'solid-js'
 import type { PageContext } from 'vike-lite'
 
 import { globalContext } from '../shared/globalContext'
@@ -17,6 +17,6 @@ export function useData<Data extends PageContext['data']>(): [Data, StoreSetter<
       if (result !== undefined) state.data = result
     })
   }
-
-  return [context.state.data as Data, setData]
+  // `data` is a nested store: its reads stay reactive, only the reference is read once
+  return [untrack(() => context.state.data) as Data, setData]
 }
