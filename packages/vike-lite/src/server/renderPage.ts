@@ -191,7 +191,7 @@ async function renderErrorPage(
       is500,
       errorMessage,
       isClientSide: false,
-      ...(cumulativeData !== undefined ? { data: cumulativeData } : {})
+      ...(cumulativeData !== undefined && { data: cumulativeData })
     } as PageContextServer
 
     const html = await store.config!.onRenderHtml({

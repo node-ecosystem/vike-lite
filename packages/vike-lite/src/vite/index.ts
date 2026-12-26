@@ -618,8 +618,8 @@ export default function vikeLite({
 
               try {
                 await pipeline(Readable.fromWeb(response.body.pipeThrough(transform) as import('node:stream/web').ReadableStream<Uint8Array>), res)
-              } catch (err) {
-                if ((err as NodeJS.ErrnoException).code !== 'ERR_STREAM_PREMATURE_CLOSE') throw err
+              } catch (error) {
+                if ((error as NodeJS.ErrnoException).code !== 'ERR_STREAM_PREMATURE_CLOSE') throw error
               }
               return
             }
@@ -636,8 +636,8 @@ export default function vikeLite({
             }
             try {
               await pipeline(Readable.fromWeb(response.body as import('node:stream/web').ReadableStream<Uint8Array>), res)
-            } catch (err) {
-              if ((err as NodeJS.ErrnoException).code !== 'ERR_STREAM_PREMATURE_CLOSE') throw err
+            } catch (error) {
+              if ((error as NodeJS.ErrnoException).code !== 'ERR_STREAM_PREMATURE_CLOSE') throw error
             }
           } catch (error) {
             next(error)

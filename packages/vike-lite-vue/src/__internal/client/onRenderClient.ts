@@ -73,7 +73,7 @@ const RouterApp = defineComponent<RouterProps>((props) => {
         ...pageContext,
         urlOriginal: urlFull, urlPathname: pathname, routeParams: {},
         is404, is500: !is404, errorMessage: message,
-        ...(data !== undefined ? { data } : {})
+        ...(data !== undefined && { data })
       } as PageContextClient)
       view.value = errorView
       document.title = is404 ? 'Not Found' : 'Server Error'
@@ -119,8 +119,8 @@ const RouterApp = defineComponent<RouterProps>((props) => {
         urlOriginal: urlObj.href,
         urlPathname: pathname,
         search: urlObj.search,
-        ...(ctx?.data !== undefined ? { data: ctx.data } : {}),
-        ...(ctx?.title ? { title: ctx.title } : {}),
+        ...(ctx?.data !== undefined && { data: ctx.data }),
+        ...(ctx?.title && { title: ctx.title }),
         ...contextOverride
       }) as PageContextClient)
       view.value = newView
