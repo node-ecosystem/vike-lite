@@ -35,20 +35,20 @@
     "od": "yarn outdated"
   },
   "devDependencies": {
-    "@types/node": "^26.1.2",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^4.1.10",
     "@yarnpkg/sdks": "^3.3.2",
-    "eslint": "^10.8.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-solid": "^0.14.5",
-    "eslint-plugin-svelte": "^3.22.0",
+    "eslint-plugin-svelte": "^3.24.1",
     "eslint-plugin-unicorn": "^72.0.0",
-    "eslint-plugin-vue": "^10.10.0",
+    "eslint-plugin-vue": "^10.14.0",
     "jsdom": "^30.0.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.65.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^4.1.10",
-    "vue-eslint-parser": "^10.4.1"
+    "vue-eslint-parser": "^10.5.1"
   },
   "packageManager": "yarn@4.19.0",
   "workspaces": [
