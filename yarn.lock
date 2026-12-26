@@ -1294,7 +1294,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/utils@npm:8.77.0, @typescript-eslint/utils@npm:^7.13.1 || ^8.0.0":
+"@typescript-eslint/utils@npm:8.77.0":
   version: 8.77.0
   resolution: "@typescript-eslint/utils@npm:8.77.0"
   dependencies:
@@ -2697,6 +2697,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"entities@npm:^6.0.0":
+  version: 6.0.1
+  resolution: "entities@npm:6.0.1"
+  checksum: 10c0/ed836ddac5acb34341094eb495185d527bd70e8632b6c0d59548cbfa23defdbae70b96f9a405c82904efa421230b5b3fd2283752447d737beffd3f3e6ee74414
+  languageName: node
+  linkType: hard
+
 "entities@npm:^7.0.1":
   version: 7.0.1
   resolution: "entities@npm:7.0.1"
@@ -2937,20 +2944,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-solid@npm:^0.14.5":
-  version: 0.14.5
-  resolution: "eslint-plugin-solid@npm:0.14.5"
+"eslint-plugin-solid@npm:^0.20.1":
+  version: 0.20.1
+  resolution: "eslint-plugin-solid@npm:0.20.1"
   dependencies:
-    "@typescript-eslint/utils": "npm:^7.13.1 || ^8.0.0"
+    eslint-visitor-keys: "npm:^3.4.3"
     estraverse: "npm:^5.3.0"
     is-html: "npm:^2.0.0"
     kebab-case: "npm:^1.0.2"
     known-css-properties: "npm:^0.30.0"
+    parse5: "npm:^7.3.0"
     style-to-object: "npm:^1.0.6"
+    validate-html-nesting: "npm:^1.2.4"
   peerDependencies:
-    eslint: ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0
-    typescript: ">=4.8.4"
-  checksum: 10c0/0ac5dfd2f1ff1cf032a881538218b4870d30b9592d59dab1be618615b7e7ed36d027778f6eeb5c82ec8d3b6d81b047b0ea6e87af21839004eca2de4162be3e47
+    eslint: ^9.0.0 || ^10.0.0
+  peerDependenciesMeta:
+    eslint:
+      optional: true
+  checksum: 10c0/5d27aa830f1b97a3007b2add2a4f1326929bef9fdd77110f24d37a1165e09b7fba90adc88ad57cb9ab5bc4fd6152f6e0ccd7db06aec9ece8b918d175030b57b9
   languageName: node
   linkType: hard
 
@@ -4896,6 +4907,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"parse5@npm:^7.3.0":
+  version: 7.3.0
+  resolution: "parse5@npm:7.3.0"
+  dependencies:
+    entities: "npm:^6.0.0"
+  checksum: 10c0/7fd2e4e247e85241d6f2a464d0085eed599a26d7b0a5233790c49f53473232eb85350e8133344d9b3fd58b89339e7ad7270fe1f89d28abe50674ec97b87f80b5
+  languageName: node
+  linkType: hard
+
 "parse5@npm:^8.0.1":
   version: 8.0.1
   resolution: "parse5@npm:8.0.1"
@@ -6278,6 +6298,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"validate-html-nesting@npm:^1.2.4":
+  version: 1.2.4
+  resolution: "validate-html-nesting@npm:1.2.4"
+  checksum: 10c0/6100366bc18f05ebd8c5dc758b43991e279ad73ffdf7e475dc6743b5a4c7ee421458ee43316de4ae05a6fae5046abb8833052eaab103a9e519f44729f1a0615f
+  languageName: node
+  linkType: hard
+
 "verkit@npm:^0.3.0":
   version: 0.3.0
   resolution: "verkit@npm:0.3.0"
@@ -6294,7 +6321,7 @@ __metadata:
     "@yarnpkg/sdks": "npm:^3.3.2"
     eslint: "npm:^10.17.0"
     eslint-plugin-react: "npm:^7.37.5"
-    eslint-plugin-solid: "npm:^0.14.5"
+    eslint-plugin-solid: "npm:^0.20.1"
     eslint-plugin-svelte: "npm:^3.24.1"
     eslint-plugin-unicorn: "npm:^72.0.0"
     eslint-plugin-vue: "npm:^10.14.0"
