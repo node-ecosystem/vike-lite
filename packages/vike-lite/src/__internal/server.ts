@@ -107,28 +107,34 @@ etc.) — anywhere a `Response` with a streamed body can be returned.
 export function renderHtmlShellStream({ appStream, ...shellParams }: HtmlShellStreamParams): ReadableStream<Uint8Array> {
   const { start, end } = htmlShellParts(shellParams)
   const encoder = new TextEncoder()
+  const reader = appStream.getReader()
+  let cancelled = false
 
   return new ReadableStream<Uint8Array>({
     async start(controller) {
       controller.enqueue(encoder.encode(start))
 
-      const reader = appStream.getReader()
       try {
         while (true) {
           const { done, value } = await reader.read()
+          // A cancelled reader resolves its pending read as done: the controller is closed by then
+          if (cancelled) return
           if (done) break
           controller.enqueue(typeof value === 'string' ? encoder.encode(value) : value)
         }
       } catch (error) {
-        controller.error(error)
+        if (!cancelled) controller.error(error)
         return
       }
 
       controller.enqueue(encoder.encode(end))
       controller.close()
     },
-    async cancel(reason) {
-      await appStream.cancel?.(reason)
+    // Through the reader: it holds the lock, so `appStream.cancel()` would reject and the
+    // framework would keep rendering a page the client has already left
+    cancel(reason) {
+      cancelled = true
+      return reader.cancel(reason)
     }
   })
 }
