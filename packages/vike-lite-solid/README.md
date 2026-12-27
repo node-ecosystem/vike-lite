@@ -90,6 +90,8 @@ export default Page
 
 > 💡 **Note:** Unlike `vike-solid` (which currently only returns a getter), the `useData` hook in `vike-lite-solid` returns a tuple `[data, setData]`. This allows you to easily mutate the data locally. (`vike-solid` is currently waiting on the [PR](https://github.com/vikejs/vike-solid/pull/217) for this feature).
 
+> 💡 **Note:** `data` follows the current page across client-side navigations, also inside components that outlive the page (e.g. a `+Layout`). While the page has no `+data`, it's an empty object.
+
 #### `usePageContext`
 Access the current page context, including URL parameters, original pathname, and route information.
 ```tsx
