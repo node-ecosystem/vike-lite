@@ -14,6 +14,11 @@ export interface RenderContext {
     entryClient: string
   }
   nonce?: string
+  /**
+  The request's signal: it aborts when the client leaves. Adapters hand it to their
+  renderer, so that a render nobody is waiting for stops instead of running to the end.
+  */
+  signal?: AbortSignal
 }
 
 const regexCache = new Map<string, { regex: RegExp; paramNames: string[] }>()

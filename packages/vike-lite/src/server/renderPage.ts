@@ -149,12 +149,19 @@ async function buildPageContext(urlPathname: string, urlOriginal: string, header
   return { pageContext, route, PageModule, HeadModule, LayoutModule }
 }
 
+// A renderer given the request's signal rejects with the signal's reason once the client leaves.
+// Nobody reads the answer: 499 is the de facto "Client Closed Request" status.
+function getClientLeftResponse(signal: AbortSignal, error: unknown): Response | undefined {
+  return signal.aborted && error === signal.reason ? new Response(null, { status: 499 }) : undefined
+}
+
 async function renderErrorPage(
   urlOriginal: string,
   status: number,
   urlPathname: string,
   headers: Headers | Record<string, string> | undefined,
   nonce: string | undefined,
+  signal: AbortSignal,
   reason?: unknown,
   cumulativeData?: unknown
 ): Promise<Response> {
@@ -202,11 +209,15 @@ async function renderErrorPage(
       pageTitleTag: `<title>${status === 404 ? 'Page Not Found' : 'Server Error'}</title>`,
       serializedContext: serializeContext(pageContext),
       assets: getAssets(store.errorRoute, nonce),
-      nonce
+      nonce,
+      signal
     })
 
     return new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } })
   } catch (renderError) {
+    const clientLeftResponse = getClientLeftResponse(signal, renderError)
+    if (clientLeftResponse) return clientLeftResponse
+
     console.error('[vike-lite] Error page render failed:', renderError)
     return new Response(fallbackText, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
   }
@@ -231,12 +242,13 @@ export async function renderPage(
     if (targetPathname === '/index') targetPathname = '/'
   }
   const urlOriginal = req.url
+  const { signal } = req
   try {
     const resolved = await buildPageContext(targetPathname, urlOriginal, headers, isJsonRequest)
     if (!resolved) {
       return isJsonRequest
         ? Response.json({ is404: true }, { status: 404 })
-        : renderErrorPage(urlOriginal, 404, targetPathname, headers, nonce)
+        : renderErrorPage(urlOriginal, 404, targetPathname, headers, nonce, signal)
     }
 
     const { pageContext, route, PageModule, HeadModule, LayoutModule } = resolved
@@ -251,11 +263,15 @@ export async function renderPage(
       pageTitleTag: pageContext.title ? `<title>${pageContext.title}</title>` : '',
       serializedContext: serializeContext(pageContext),
       assets: getAssets(route, nonce),
-      nonce
+      nonce,
+      signal
     })
 
     return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } })
   } catch (error) {
+    const clientLeftResponse = getClientLeftResponse(signal, error)
+    if (clientLeftResponse) return clientLeftResponse
+
     if (error instanceof AbortRedirect) {
       // Add the base path if the URL is internal
       let redirectUrl = error.url
@@ -284,12 +300,12 @@ export async function renderPage(
         )
       }
       // First load, render the error UI (with layout and styles)
-      return renderErrorPage(urlOriginal, error.statusCode, targetPathname, headers, nonce, error.reason, cumulativeData)
+      return renderErrorPage(urlOriginal, error.statusCode, targetPathname, headers, nonce, signal, error.reason, cumulativeData)
     }
 
     console.error('Render Error:', error)
     return isJsonRequest
       ? Response.json({ is500: true, data: cumulativeData }, { status: 500 })
-      : renderErrorPage(urlOriginal, 500, targetPathname, headers, nonce, error, cumulativeData)
+      : renderErrorPage(urlOriginal, 500, targetPathname, headers, nonce, signal, error, cumulativeData)
   }
 }

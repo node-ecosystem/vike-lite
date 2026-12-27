@@ -30,6 +30,7 @@ export async function onRenderHtml({
   serializedContext,
   assets: { cssLinks, jsPreloads, entryClient },
   nonce,
+  signal,
   hydration,
   streaming
 }: SolidRenderContext) {
@@ -63,15 +64,17 @@ export async function onRenderHtml({
     // @solidjs/web's renderToStream() writes markup chunks as they resolve (e.g. past
     // <Loading> boundaries). Its `readable` is a standard WHATWG `ReadableStream`
     // that reads identically on Node.js, Deno, Bun and Edge runtimes.
-    const appStream = renderToStream(renderApp, { nonce }).readable
+    // `signal` covers the hosts that don't cancel the response body when the client leaves.
+    const appStream = renderToStream(renderApp, { nonce, signal }).readable
     return renderHtmlShellStream({
       pageTitleTag, cssLinks, jsPreloads, headHtml, appStream, serializedContext, entryClient, nonce,
       extraHeadHtml: hydrationScript
     })
   }
 
-  // renderToStream() is thenable: awaiting it resolves the fully-buffered markup
-  const appHtml = await renderToStream(renderApp, { nonce })
+  // renderToStream() is thenable: awaiting it resolves the fully-buffered markup.
+  // It rejects with `signal.reason` when the client leaves, which renderPage() answers with a 499.
+  const appHtml = await renderToStream(renderApp, { nonce, signal })
 
   return renderHtmlShell({
     pageTitleTag, cssLinks, jsPreloads, headHtml, appHtml, serializedContext, entryClient, nonce,

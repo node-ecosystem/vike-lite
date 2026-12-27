@@ -53,6 +53,11 @@ Streaming is only effective in **production builds**. During `vite dev`, the dev
 #### Error handling
 If an error occurs after the shell has already started streaming to the client, an error page can no longer be swapped in (the response has already begun). In that case, the adapter logs the error to the console (e.g. `[vike-lite-react] Streaming render error:`) instead of failing the request — the client sees a truncated response rather than a clean 500 page. Framework adapters intentionally only enable a shell-level rejection (mirroring React's `onShellReady`) before any bytes are sent; errors afterwards are swallowed on purpose to avoid corrupting a stream that's already in flight.
 
+#### Client disconnects
+When the server cancels the response body because the client left, `renderHtmlShellStream()` cancels the framework's app stream, so the renderer can stop instead of finishing a page nobody will read.
+
+`renderPage()` also hands `request.signal` to the adapter's `onRenderHtml` (as `signal`). `vike-lite-solid` passes it to `renderToStream`, which additionally stops a buffered render (`streaming: false`): `renderPage()` then resolves with an empty `499` response instead of rendering the error page.
+
 ---
 
 This project is licensed under the [MIT License](../../../LICENSE).

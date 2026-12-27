@@ -1,5 +1,5 @@
-import { describe, it, beforeEach } from 'vitest'
-import { strictEqual, ok } from 'node:assert/strict'
+import { describe, it, beforeEach, afterEach, vi } from 'vitest'
+import { strictEqual, deepStrictEqual, ok } from 'node:assert/strict'
 
 import { renderPage } from '../src/server/renderPage'
 import { setVikeState } from '../src/shared/store'
@@ -61,5 +61,52 @@ describe('renderPage — server-side pageContext', () => {
     const res = await renderPage(new Request('http://localhost/'), { nonce: 'abc', params: { id: '1' } })
     strictEqual(res.status, 200)
     ok(res)
+  })
+})
+
+function useRenderer(onRenderHtml: (ctx: RenderContext) => Promise<string>) {
+  setVikeState({
+    routes: [makeRoute()] as any,
+    errorRoute: makeRoute({ path: undefined, page: 'error' }) as any,
+    config: { onRenderClient: async () => ({ default: () => { } }), onRenderHtml } as any,
+    manifest: null
+  })
+}
+
+describe('renderPage — client leaving during the render', () => {
+  afterEach(() => { vi.restoreAllMocks() })
+
+  it('answers 499 without rendering the error page when the renderer rejects with the reason of the request signal', async () => {
+    const client = new AbortController()
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => { })
+    let renders = 0
+    useRenderer(async ({ signal }) => {
+      renders++
+      client.abort()
+      throw signal!.reason
+    })
+
+    const res = await renderPage(new Request('http://localhost/', { signal: client.signal }))
+
+    strictEqual(res.status, 499)
+    strictEqual(renders, 1)
+    strictEqual(logged.mock.calls.length, 0)
+  })
+
+  it('still renders the error page for a render error that is not the abort itself', async () => {
+    const client = new AbortController()
+    vi.spyOn(console, 'error').mockImplementation(() => { })
+    const renderedAsError: boolean[] = []
+    useRenderer(async ({ pageContext }) => {
+      renderedAsError.push(!!pageContext.is500)
+      if (pageContext.is500) return '<html></html>'
+      client.abort()
+      throw new Error('render bug')
+    })
+
+    const res = await renderPage(new Request('http://localhost/', { signal: client.signal }))
+
+    strictEqual(res.status, 500)
+    deepStrictEqual(renderedAsError, [false, true])
   })
 })
