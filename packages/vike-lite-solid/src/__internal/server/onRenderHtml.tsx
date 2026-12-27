@@ -33,15 +33,17 @@ export async function onRenderHtml({
   hydration,
   streaming
 }: SolidRenderContext) {
+  // Static markup, never hydrated: without `noScripts` async data in <Head> emits a script lacking the nonce, which reads `_$HY` before it exists
   const headHtml = Head ? renderToString(() => (
     <NoHydration>
       <PageContextProvider pageContext={pageContext} setPageContext={() => { }}>
         <Head />
       </PageContextProvider>
     </NoHydration>
-  )) : ''
+  ), { noScripts: true }) : ''
 
-  const hydrationScript = hydration ? generateHydrationScript() : ''
+  // Without the nonce a CSP blocks this script: `_$HY` is then missing and the client renders from scratch instead of hydrating
+  const hydrationScript = hydration ? generateHydrationScript({ nonce }) : ''
 
   if (!hydration)
     // Client Takeover: no server-side rendering of the app, only the shell
