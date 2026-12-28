@@ -19,6 +19,11 @@ export interface RenderContext {
   renderer, so that a render nobody is waiting for stops instead of running to the end.
   */
   signal?: AbortSignal
+  /**
+  The reader of this response doesn't run scripts (pre-rendering, a crawler). An adapter whose streamed
+  markup starts with fallbacks that inline scripts replace later renders the final markup instead.
+  */
+  settled?: boolean
 }
 
 const regexCache = new Map<string, { regex: RegExp; paramNames: string[] }>()

@@ -110,3 +110,19 @@ describe('renderPage — client leaving during the render', () => {
     deepStrictEqual(renderedAsError, [false, true])
   })
 })
+
+describe('renderPage — reader that does not run scripts', () => {
+  it('hands `settled` to the renderer, for a page and for the error page', async () => {
+    const settled: unknown[] = []
+    useRenderer(async (ctx) => {
+      settled.push(ctx.settled)
+      return '<html></html>'
+    })
+
+    await renderPage(new Request('http://localhost/'), { settled: true })
+    await renderPage(new Request('http://localhost/does-not-exist'), { settled: true })
+    await renderPage(new Request('http://localhost/'))
+
+    deepStrictEqual(settled, [true, true, undefined])
+  })
+})

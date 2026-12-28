@@ -156,6 +156,29 @@ export default Page
 
 > 💡 **Note:** Unlike `vike-solid` (which currently use `pageContext.urlParsed`), `vike-lite-solid` uses the `useUrl` hook that is granular and is the result of `new URL()`.
 
+### `useHead`
+Solid's own `useHead()`, from `@solidjs/web`, works with server rendering: the tags it registers are part of the server-rendered `<head>`, also when streaming, and Solid keeps them in sync in the browser.
+
+```tsx
+// /pages/+Page.tsx
+import { useHead } from '@solidjs/web'
+
+export default function Page() {
+  useHead([
+    { tag: 'title', props: { children: 'My page' } },
+    { tag: 'meta', props: { name: 'description', content: 'About my page' } }
+  ])
+
+  return <h1>My page</h1>
+}
+```
+
+> 💡 **Note:** set the titles of an app either with `+title` or with `useHead()`. On the server a title of `useHead()` replaces the one of `+title`, but upon client-side navigation the two aren't coordinated: leaving a page whose title comes from `useHead()` restores an older title over the `+title` of the new page.
+
+> 💡 **Note:** give a `key` to the tags Solid can't tell apart by themselves, e.g. `{ tag: 'script', key: 'json-ld', props: … }`. Without it the browser adds the tag again next to the server-rendered one. `<title>`, `<link>`, and `<meta>` with a `name` or a `property` don't need one.
+
+> 💡 **Note:** `+Head` is rendered on the server only, so the tags `useHead()` registers there are never updated in the browser.
+
 ### Differences: `vike-solid` vs `vike-lite-solid`
 Why choose `vike-lite`? It's built to be as minimal and fast as possible. Here are the main architectural differences regarding the SolidJS integration:
 

@@ -58,3 +58,5 @@ export default {
 }
 ```
 This ensures that in `dist/server` folder, `prerender.mjs` is bundled correctly alongside `index.mjs` and remains available for the SSG phase.
+
+> 💡 **Note:** a pre-rendered page holds the final markup even when the adapter [streams](./STREAMING.md#readers-that-dont-run-scripts) its responses.

@@ -162,6 +162,7 @@ async function renderErrorPage(
   headers: Headers | Record<string, string> | undefined,
   nonce: string | undefined,
   signal: AbortSignal,
+  settled: boolean | undefined,
   reason?: unknown,
   cumulativeData?: unknown
 ): Promise<Response> {
@@ -210,7 +211,8 @@ async function renderErrorPage(
       serializedContext: serializeContext(pageContext),
       assets: getAssets(store.errorRoute, nonce),
       nonce,
-      signal
+      signal,
+      settled
     })
 
     return new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } })
@@ -225,9 +227,14 @@ async function renderErrorPage(
 
 export async function renderPage(
   req: Request,
-  { headers, nonce }: {
+  { headers, nonce, settled }: {
     headers?: Headers | Record<string, string>
     nonce?: string
+    /**
+    Answer with the final markup instead of a stream that starts with fallbacks replaced later by
+    inline scripts: for a reader that doesn't run scripts, such as a crawler. Pre-rendering sets it.
+    */
+    settled?: boolean
     // Accepts additional keys because platforms like Vercel inject a default `context` object
     // (e.g. { params: ... }) when you export GET/POST.
     [key: string]: unknown
@@ -248,7 +255,7 @@ export async function renderPage(
     if (!resolved) {
       return isJsonRequest
         ? Response.json({ is404: true }, { status: 404 })
-        : renderErrorPage(urlOriginal, 404, targetPathname, headers, nonce, signal)
+        : renderErrorPage(urlOriginal, 404, targetPathname, headers, nonce, signal, settled)
     }
 
     const { pageContext, route, PageModule, HeadModule, LayoutModule } = resolved
@@ -264,7 +271,8 @@ export async function renderPage(
       serializedContext: serializeContext(pageContext),
       assets: getAssets(route, nonce),
       nonce,
-      signal
+      signal,
+      settled
     })
 
     return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } })
@@ -300,12 +308,12 @@ export async function renderPage(
         )
       }
       // First load, render the error UI (with layout and styles)
-      return renderErrorPage(urlOriginal, error.statusCode, targetPathname, headers, nonce, signal, error.reason, cumulativeData)
+      return renderErrorPage(urlOriginal, error.statusCode, targetPathname, headers, nonce, signal, settled, error.reason, cumulativeData)
     }
 
     console.error('Render Error:', error)
     return isJsonRequest
       ? Response.json({ is500: true, data: cumulativeData }, { status: 500 })
-      : renderErrorPage(urlOriginal, 500, targetPathname, headers, nonce, signal, error, cumulativeData)
+      : renderErrorPage(urlOriginal, 500, targetPathname, headers, nonce, signal, settled, error, cumulativeData)
   }
 }

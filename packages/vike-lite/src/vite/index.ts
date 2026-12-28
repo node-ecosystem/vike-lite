@@ -471,7 +471,8 @@ export default function vikeLite({
             // Simulate requests and save HTML/JSON
             for (const urlPath of urlsToPrerender) {
               const htmlReq = new Request(`http://localhost${baseUrl}${urlPath}`)
-              const htmlRes = await renderPage(htmlReq)
+              // Settled: nothing follows a static file, so it holds the final markup rather than fallbacks that inline scripts replace
+              const htmlRes = await renderPage(htmlReq, { settled: true })
               if (htmlRes.ok && htmlRes.headers.get('content-type')?.includes('text/html')) {
                 const outDirRoute = path.join(clientDir, urlPath === '/' ? '' : urlPath)
                 fs.mkdirSync(outDirRoute, { recursive: true })

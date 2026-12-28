@@ -47,6 +47,8 @@ The same `streaming` option is available on `vikeLiteVue(...)` and `vikeLiteSoli
 
 This is implemented centrally in `vike-lite`'s `renderHtmlShellStream()` (used by every framework adapter's `onRenderHtml`), so CSP nonce handling and shell markup stay consistent between the buffered and streamed code paths.
 
+> 💡 **Note:** `vike-lite-solid` sends the shell together with Solid's first chunk instead of ahead of it, because that's when Solid hands over the tags registered with `useHead()`, which belong in the `<head>`. Async data read outside a `<Loading>` holds that first chunk, and therefore the whole response, until it resolves.
+
 #### Dev mode
 Streaming is only effective in **production builds**. During `vite dev`, the dev server middleware always buffers `response.text()` so it can run `transformIndexHtml()` and inject FOUC-prevention `<style>` tags — the same trade-off most other streaming SSR frameworks make in dev mode. Your app still renders correctly in dev with `streaming: true`; it just won't actually stream until you build for production.
 
@@ -57,6 +59,21 @@ If an error occurs after the shell has already started streaming to the client, 
 When the server cancels the response body because the client left, `renderHtmlShellStream()` cancels the framework's app stream, so the renderer can stop instead of finishing a page nobody will read.
 
 `renderPage()` also hands `request.signal` to the adapter's `onRenderHtml` (as `signal`). `vike-lite-solid` passes it to `renderToStream`, which additionally stops a buffered render (`streaming: false`): `renderPage()` then resolves with an empty `499` response instead of rendering the error page.
+
+#### Readers that don't run scripts
+With `vike-lite-solid`, a streamed page starts with the `<Loading>` fallbacks, which inline scripts replace as the content arrives. A reader that doesn't run scripts is left with the fallbacks, so it needs the final markup instead:
+
+- **Pre-rendering** always writes the final markup, whatever the `streaming` option.
+- **Crawlers** aren't detected by `vike-lite`. Pass `settled: true` to `renderPage()` for the requests that need the final markup:
+
+```ts
+// `isCrawler()` is yours, e.g. the `isbot` package
+const response = await renderPage(request, {
+  settled: isCrawler(request.headers.get('user-agent'))
+})
+```
+
+Only `vike-lite-solid` reads `settled` for now: the stream of `vike-lite-vue` has no fallbacks, and `vike-lite-react` still streams its `<Suspense>` fallbacks.
 
 ---
 
