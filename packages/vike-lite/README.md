@@ -29,9 +29,9 @@ export default {
     vikeLite({
       pagesDir: 'pages',           // Directory containing your pages
       apiPrefix: '/api',           // Prefix to bypass SSR for API routes
-      prerender: false,            // Enable SSG globally
+      prerender: true,             // Enable SSG globally
       serverEntry: 'server/index', // Allows to use a custom server entry file
-      analizeDependencies: false   // Print, at the end of the build, a dependency usage/audit table
+      analizeDependencies: true    // Print, at the end of the build, a dependency usage/audit table
     })
   ]
 } satisfies UserConfig
