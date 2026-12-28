@@ -5,6 +5,7 @@ import { Loading, createMemo, onCleanup, type Component } from 'solid-js'
 import type { PageContextServer } from 'vike-lite'
 
 import { onRenderHtml } from '../src/__internal/server/onRenderHtml'
+import { useHydrated } from '../src/hooks/useHydrated'
 
 const nonce = 'test-nonce'
 
@@ -45,6 +46,11 @@ function PageWithHead() {
 function HeadWithHead() {
   useHead({ tag: 'meta', props: { name: 'keywords', content: 'Keywords of +Head' } })
   return null
+}
+
+function PageWithClientOnly() {
+  const isHydrated = useHydrated()
+  return <p>{isHydrated() ? 'client only' : 'not hydrated'}</p>
 }
 
 function render(
@@ -126,5 +132,12 @@ describe('onRenderHtml', () => {
     await reader.cancel()
 
     await expect.poll(() => disposed).toBe(true)
+  })
+
+  it('renders a page as not hydrated yet', async () => {
+    const html = await renderPage({ hydration: true, streaming: false }, { Page: PageWithClientOnly })
+
+    expect(html).toContain('not hydrated')
+    expect(html).not.toContain('client only')
   })
 })
