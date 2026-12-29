@@ -27,11 +27,11 @@ import type { UserConfig } from 'vite'
 export default {
   plugins: [
     vikeLite({
-      pagesDir: 'pages',           // Directory containing your pages
-      apiPrefix: '/api',           // Prefix to bypass SSR for API routes
-      prerender: true,             // Enable SSG globally
-      serverEntry: 'server/index', // Allows to use a custom server entry file
-      analizeDependencies: true    // Print, at the end of the build, a dependency usage/audit table
+      pagesDir: 'pages',              // Directory containing your pages
+      apiPrefix: '/api',              // Prefix to bypass SSR for API routes
+      prerender: true,                // Enable SSG globally
+      serverEntry: 'server/index.ts', // Allows to use a custom server entry file
+      analizeDependencies: true       // Print, at the end of the build, a dependency usage/audit table
     })
   ]
 } satisfies UserConfig
