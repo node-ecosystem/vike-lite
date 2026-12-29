@@ -1,6 +1,6 @@
 # Monorepo of Vike Lite
 
-Vike Lite (pronounced _/vaɪk laɪt/_) is a _fast_ web framework inspired by [Vike](https://vike.dev). Under the hood, it's a [Vite](https://vite.dev) plugin that handles Server-Side Rendering (SSR) and Static Site Generation (SSG).
+**Vike Lite** (pronounced _/vaɪk laɪt/_) is a _fast_ web framework inspired by [Vike](https://vike.dev). Under the hood, it's a [Vite](https://vite.dev) plugin that handles Server-Side Rendering (SSR) and Static Site Generation (SSG).
 
 ### ✨ Features
 - 🪶 **Light**: zero dependencies and only essential validations
