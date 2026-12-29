@@ -45,8 +45,9 @@
 | Build | [Standalone](https://vike.dev/server#standalone) | ✅ | ✅
 | Build | `vike*` as dev dependencies instead of dependencies ([see](https://github.com/vikejs/vike/issues/3070)) | ❌ | ✅
 | Build | Build command | `vike build` | `vite build`
-| Required | `vite` version | >=6.3.0 | >=8
-| Required | `Node.js` version | >=20.19.0 | ^20.19.0 or >=22.12.0 (same as required node engines of `vite`)
+| Dependencies Analyzer | Check if the installed dependencies are in the right place | ❌ [see](https://github.com/vikejs/vike/issues/3449) | ✅ [see](../../README.md#analizedependencies)
+| Requirement | `vite` version | >=6.3.0 | >=8
+| Requirement | `Node.js` version | >=20.19.0 | ^20.19.0 or >=22.12.0 (same as required node engines of `vite`)
 
 #### Legend
 ✅: Implemented<br>
