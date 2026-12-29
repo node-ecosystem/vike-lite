@@ -7,13 +7,13 @@ Vike Lite (pronounced _/vaɪk laɪt/_) is a _light_ web framework inspired by [V
 ~ ⚖️ **Functionalities** ~ [See differences](packages/vike-lite/doc/differences/INDEX.md)<br>
 
 ### 📦 Packages
-| Package | Description | Migration
-| - | - | -
-| [vike-lite](packages/vike-lite) | Core, inspired by [vike](https://github.com/vikejs/vike) | [From `vike`](./packages/vike-lite/doc/MIGRATION.md)
-| [vike-lite-react](packages/vike-lite-react) | UI adapter for React, inspired by [vike-react](https://github.com/vikejs/vike-react) | [From `vike-react`](./packages/vike-lite-solid/doc/MIGRATION.md)
-| [vike-lite-solid](packages/vike-lite-solid) | UI adapter for SolidJS, inspired by [vike-solid](https://github.com/vikejs/vike-solid) | [From `vike-solid`](./packages/vike-lite-solid/doc/MIGRATION.md)
-| [vike-lite-svelte](packages/vike-lite-svelte) | UI adapter for Svelte, inspired by [vike-svelte](https://github.com/brandonxiang/vike-svelte) | [From `vike-svelte`](./packages/vike-lite-svelte/doc/MIGRATION.md)
-| [vike-lite-vue](packages/vike-lite-vue) | UI adapter for Vue, inspired by [vike-vue](https://github.com/vikejs/vike-vue) | [From `vike-vue`](./packages/vike-lite-vue/doc/MIGRATION.md)
+| Package | Description | Inspiration | Migration
+| - | - | - | -
+| [vike-lite](packages/vike-lite) | Core | [vike](https://github.com/vikejs/vike) | [From `vike`](./packages/vike-lite/doc/MIGRATION.md)
+| [vike-lite-react](packages/vike-lite-react) | UI adapter for [React](https://react.dev) | [vike-react](https://github.com/vikejs/vike-react) | [From `vike-react`](./packages/vike-lite-solid/doc/MIGRATION.md)
+| [vike-lite-solid](packages/vike-lite-solid) | UI adapter for [SolidJS](https://www.solidjs.com) | [vike-solid](https://github.com/vikejs/vike-solid) | [From `vike-solid`](./packages/vike-lite-solid/doc/MIGRATION.md)
+| [vike-lite-svelte](packages/vike-lite-svelte) | UI adapter for [Svelte](https://svelte.dev) | [vike-svelte](https://github.com/brandonxiang/vike-svelte) | [From `vike-svelte`](./packages/vike-lite-svelte/doc/MIGRATION.md)
+| [vike-lite-vue](packages/vike-lite-vue) | UI adapter for [Vue](https://vuejs.org) | [vike-vue](https://github.com/vikejs/vike-vue) | [From `vike-vue`](./packages/vike-lite-vue/doc/MIGRATION.md)
 
 ### 📚 Templates
 - [Vike Lite + React + daisyUI + Hono](https://github.com/templates-ecosystem/template-vike-lite-react-daisyui-hono)
