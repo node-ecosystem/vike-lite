@@ -13,8 +13,8 @@
 | Page | [+Head](https://vike.dev/Head) | ✅ | ✅
 | Page | [+Layout](https://vike.dev/Layout) | ✅ | ✅
 | Page | [Error Page](https://vike.dev/error-page) | ✅ | ✅
-| Client/Server | Cumulative `+data` | N/A [see](https://github.com/vikejs/vike/issues/1833) | [Cumulative +data](./CUMULATIVE_DATA.md)
-| Client/Server | Pre-rendering (SSG) | [+prerender](https://vike.dev/prerender) | [Prerender](./PRERENDER.md)
+| Client/Server | Cumulative `+data` | ⏳ [see](https://github.com/vikejs/vike/issues/1833) | ✅ [see](./CUMULATIVE_DATA.md)
+| Client/Server | [Pre-rendering (SSG)](https://vike.dev/pre-rendering) | ✅ [see](https://vike.dev/prerender) | ✅ [see](./PRERENDER.md)
 | Hook | [+guard](https://vike.dev/guard) | ✅ | ⏳
 | Hook | [+config](https://vike.dev/config) | ✅ | ⏳
 | Hook | [+data](https://vike.dev/data) | ✅ | ✅
@@ -40,13 +40,13 @@
 | Server | [Environment Variables](https://vike.dev/env) | ✅ | ✅
 | Dev | [HMR](https://vike.dev/server#hmr) | ✅ | ✅
 | Dev | [Paths Aliases](https://vike.dev/path-aliases) | ✅ | ✅
-| Dev | `vike dev` command | ✅ | use `vite dev`
+| Dev | Start environment command | `vike dev` | `vite dev`
 | CLI | [CLI as API](https://vike.dev/api) | ✅ | ❌/⏳(to check)
 | Build | [Standalone](https://vike.dev/server#standalone) | ✅ | ✅
-| Build | `vike*` as dev dependencies ([see](https://github.com/vikejs/vike/issues/3070)) | ❌ | ✅
-| Build | `vike build` command | ✅ | use `vite build`
+| Build | `vike*` as dev dependencies instead of dependencies ([see](https://github.com/vikejs/vike/issues/3070)) | ❌ | ✅
+| Build | Build command | `vike build` | `vite build`
 | Required | `vite` version | >=6.3.0 | >=8
-| Required | `Node.js` version | >=20.19.0 | ^20.19.0 || >=22.12.0 (respect node engines of `vite`)
+| Required | `Node.js` version | >=20.19.0 | ^20.19.0 or >=22.12.0 (same as required node engines of `vite`)
 
 #### Legend
 ✅: Implemented<br>
