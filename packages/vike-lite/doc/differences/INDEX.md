@@ -19,25 +19,24 @@
 | Hook | [+config](https://vike.dev/config) | ✅ | ⏳
 | Hook | [+data](https://vike.dev/data) | ✅ | ✅
 | Hook | [+onBeforeRoute](https://vike.dev/onBeforeRoute) | ✅ | ⏳
-| Client/Server | CSP | [+csp](https://vike.dev/csp) | [CSP](./CSP.md)
-| Client/Server | HTTP Streaming (SSR) | [Streaming](https://vike.dev/streaming) | [Streaming](./STREAMING.md)
+| Client/Server | CSP | ✅ [see](https://vike.dev/csp) | ✅ [see](./CSP.md)
+| Client/Server | HTTP Streaming (SSR) | ✅ [see](https://vike.dev/streaming) | ✅ [see](./STREAMING.md)
 | Client/Server | [Internationalization (i18n)](https://vike.dev/i18n) with `+onBeforeRoute` and `modifyUrl()` | ✅ | ⏳
-| Client/Server | pageContext | [pageContext](https://vike.dev/pageContext) | [pageContext](./PAGE_CONTEXT.md)
+| Client/Server | pageContext | ✅ [see](https://vike.dev/pageContext) | ✅ [see](./PAGE_CONTEXT.md)
 | Server | [pageContext.req & pageContext.res](https://vike.dev/server#pagecontext-req-pagecontext-res) | ✅ | ⏳
 | Server | [HTTP Headers](https://vike.dev/headers) in pageContext | ✅ | ❌/⏳(to check)
 | Hook | [+headersResponse](https://vike.dev/headersResponse) | ✅ | ⏳
 | Hook | [+title Hook](https://vike.dev/title) | ✅ | ✅
 | | [File Environment (.server.js, .client.js, …)](https://vike.dev/file-env) | ✅ | ❌/⏳(to check)
-| Hook | [+server](https://vike.dev/server) | ✅ | ❌ ~ use `serverEntry` option
+| Server | Custom server entry and named exports ([see](https://github.com/orgs/vikejs/discussions/3334)) | ❌ strict with [+server](https://vike.dev/server) | ✅ customizable with [serverEntry](../../README.md#-usage) option
+| Server | [Compression](https://vike.dev/server#compression) | ✅ | ✅/⏳(to check or replace)
+| Server | [Environment Variables](https://vike.dev/env) | ✅ | ✅
 | Server Integration | [renderPage()](https://vike.dev/renderPage) | ✅ | ✅ | [From `vike`](../MIGRATION.md#renderpage)
 | Client/Server Abort | [abort](https://vike.dev/abort) | ✅ | ✅
 | Server Abort | [redirect()](https://vike.dev/redirect) | ✅ | ✅ | [From `vike`](../MIGRATION.md#redirect)
 | Server Abort | [render()](https://vike.dev/render) | ✅ | ✅ | [From `vike`](../MIGRATION.md#render)
 | Client Router | [navigate()](https://vike.dev/navigate) | ✅ | ✅ | [From `vike`](../MIGRATION.md#navigate)
 | Client Router | [reload()](https://vike.dev/reload) | ✅ | ✅ | [From `vike`](../MIGRATION.md#reload)
-| Server | Custom server entry and named exports ([see](https://github.com/orgs/vikejs/discussions/3334)) | ❌ | use `serverEntry` option
-| Server | [Compression](https://vike.dev/server#compression) | ✅ | ✅/⏳(to check or replace)
-| Server | [Environment Variables](https://vike.dev/env) | ✅ | ✅
 | Dev | [HMR](https://vike.dev/server#hmr) | ✅ | ✅
 | Dev | [Paths Aliases](https://vike.dev/path-aliases) | ✅ | ✅
 | Dev | Start environment command | `vike dev` | `vite dev`
